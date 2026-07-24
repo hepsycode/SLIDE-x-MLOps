@@ -1,0 +1,12 @@
+project: slidex_ml
+registry: s3://slidex/feast/registry.pb
+provider: local
+
+offline_store:
+  type: file
+
+online_store:
+  type: redis
+  connection_string: redis://redis:6379
+
+entity_key_serialization_version: 2

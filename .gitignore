@@ -1,0 +1,99 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ML artifacts (auto-generated)
+catboost_info/
+mlruns/
+wandb/
+
+# Data & model artifacts (populated at runtime)
+data/raw/
+data/processed/
+models/*.pkl
+models/*.joblib
+monitoring/reports/
+
+# Keep placeholder dirs
+!data/.gitkeep
+!monitoring/.gitkeep
+!configs/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# MyPy
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Agent / assistant working files (not part of the replication package)
+CLAUDE.md
+.claude/
+
+# NOTE: LICENSE and docs/ MUST be versioned in the replication package — do not
+# add them to this ignore list.
+
+# =============================================================================
+# Large experiment inputs/outputs — too big for the main GitHub repository.
+# The raw dataset (~2.4 GB) and the exported reports (~1.5 GB) contain individual
+# files above GitHub's 100 MB hard limit. Their CONTENT is git-ignored here and
+# must be distributed via Git LFS or an external archive (e.g. Zenodo); only the
+# explanatory README of each folder stays under version control so the structure
+# and retrieval instructions remain visible.
+# =============================================================================
+
+# Raw dataset (SLIDE-x merged CSVs, incl. the superseded OLD/ subfolder)
+repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/**
+!repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/README.md
+
+# Exported experiment reports (E1–E6 CSV/JSON/HTML artifacts + transient run logs)
+repos/SLIDE-x-ML/reports/**
+!repos/SLIDE-x-ML/reports/README.md
+
+# NOTE: the small SLIDE-x per-candidate timing CSVs used by the E5 speedup
+# analysis (~2.6 MB) are intentionally kept under version control:
+# repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/timing/

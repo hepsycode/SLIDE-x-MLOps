@@ -1,0 +1,27 @@
+# Feast feature store configuration for SLIDE-x MLOps
+
+project: slidex
+provider: local
+
+# Registry stores feature definitions
+registry:
+  registry_type: sql
+  path: postgresql://mlops:mlops@postgres:5432/slidex
+  cache_ttl_seconds: 60
+
+# Online store for low-latency feature serving
+online_store:
+  type: redis
+  connection_string: redis://redis:6379
+
+# Offline store for batch feature retrieval
+offline_store:
+  type: file
+
+# Entity key serialization
+entity_key_serialization_version: 2
+
+# Feature server settings
+feature_server:
+  feature_logging:
+    enabled: false

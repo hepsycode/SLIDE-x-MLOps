@@ -1,0 +1,306 @@
+TARGET_TYPE is_connected ()
+[/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:30:1] {
+  TARGET_TYPE D.2125;
+
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:31:8] i = 0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:31:2] goto <D.2058>;
+  <D.2057>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:35:9] j = 0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:35:3] goto <D.2056>;
+  <D.2055>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:40:9] i.0_1 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:40:9] j.1_2 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:40:6] if (i.0_1 != j.1_2) goto <D.2120>; else goto <D.2121>;
+  <D.2120>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:41:11] i.2_3 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:41:11] j.3_4 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:41:11] _5 = [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:41:11] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:41:8] a[i.2_3][j.3_4];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:40:14] if (_5 != -1.0e+0) goto <D.2053>; else goto <D.2122>;
+  <D.2122>:
+  <D.2121>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:37:5] j.4_6 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:37:5] _7 = j.4_6 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:37:5] j = _7;
+  <D.2056>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:36:6] j.5_8 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:36:6] if (j.5_8 <= 6) goto <D.2055>; else goto <D.2053>;
+  <D.2053>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:45:8] j.6_9 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:45:5] if (j.6_9 == 7) goto <D.2123>; else goto <D.2124>;
+  <D.2123>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:46:11] D.2125 = 0.0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:46:11] // predicted unlikely by early return (on trees) predictor.
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:46:11] return D.2125;
+  <D.2124>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:33:4] i.7_10 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:33:4] _11 = i.7_10 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:33:4] i = _11;
+  <D.2058>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:32:5] i.8_12 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:32:5] if (i.8_12 <= 6) goto <D.2057>; else goto <D.2051>;
+  <D.2051>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:49:9] D.2125 = 1.0e+0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:49:9] return D.2125;
+}
+
+
+void find_min ()
+[/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:56:1] {
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:57:6] min = 1.27e+2;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:59:8] k = 0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:59:2] goto <D.2068>;
+  <D.2067>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:63:9] k.9_1 = k;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:63:9] z = k.9_1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:63:3] goto <D.2066>;
+  <D.2065>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:67:11] k.10_2 = k;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:67:11] z.11_3 = z;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:67:11] _4 = [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:67:11] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:67:8] a[k.10_2][z.11_3];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:67:15] min.12_5 = min;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:67:6] if (_4 <= min.12_5) goto <D.2127>; else goto <D.2128>;
+  <D.2127>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:68:9] k.13_6 = k;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:68:9] z.14_7 = z;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:68:9] _8 = [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:68:9] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:68:6] a[k.13_6][z.14_7];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:67:22] if (_8 != -1.0e+0) goto <D.2129>; else goto <D.2130>;
+  <D.2129>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:70:15] k.15_9 = k;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:70:15] z.16_10 = z;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:70:15] _11 = [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:70:15] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:70:12] a[k.15_9][z.16_10];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:70:9] min = _11;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:73:7] k.17_12 = k;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:73:7] x = k.17_12;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:74:7] z.18_13 = z;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:74:7] y = z.18_13;
+  <D.2130>:
+  <D.2128>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:65:5] z.19_14 = z;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:65:5] _15 = z.19_14 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:65:5] z = _15;
+  <D.2066>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:64:6] z.20_16 = z;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:64:6] if (z.20_16 <= 6) goto <D.2065>; else goto <D.2063>;
+  <D.2063>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:61:4] k.21_17 = k;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:61:4] _18 = k.21_17 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:61:4] k = _18;
+  <D.2068>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:60:5] k.22_19 = k;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:60:5] if (k.22_19 <= 5) goto <D.2067>; else goto <D.2061>;
+  <D.2061>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:80:6] x.23_20 = x;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:80:6] y.24_21 = y;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:80:10] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:80:6] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:80:3] a[x.23_20][y.24_21] = -1.0e+0;
+}
+
+
+void make_non_oriented ()
+[/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:90:1] {
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:91:8] i = 0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:91:2] goto <D.2078>;
+  <D.2077>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:95:7] i.25_1 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:95:7] i.26_2 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:95:11] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:95:7] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:95:4] a[i.25_1][i.26_2] = -1.0e+0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:97:9] j = 0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:97:3] goto <D.2076>;
+  <D.2075>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:106:11] i.27_3 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:106:11] j.28_4 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:106:11] _5 = [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:106:11] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:106:8] a[i.27_3][j.28_4];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:106:6] if (_5 < 0.0) goto <D.2131>; else goto <D.2132>;
+  <D.2131>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:107:7] i.29_6 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:107:7] j.30_7 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:106:19] if (i.29_6 != j.30_7) goto <D.2133>; else goto <D.2134>;
+  <D.2133>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:108:13] i.31_8 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:108:13] j.32_9 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:108:13] _10 = a[i.31_8][j.32_9];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:108:13] i.33_11 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:108:13] j.34_12 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:108:13] _13 = -_10;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:108:13] a[i.33_11][j.34_12] = _13;
+  <D.2134>:
+  <D.2132>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:111:18] i.35_14 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:111:18] j.36_15 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:111:8] j.37_16 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:111:8] i.38_17 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:111:18] _18 = [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:111:18] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:111:15] a[i.35_14][j.36_15];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:111:12] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:111:8] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:111:5] a[j.37_16][i.38_17] = _18;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:99:5] j.39_19 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:99:5] _20 = j.39_19 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:99:5] j = _20;
+  <D.2076>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:98:6] j.40_21 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:98:6] if (j.40_21 <= 6) goto <D.2075>; else goto <D.2073>;
+  <D.2073>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:93:4] i.41_22 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:93:4] _23 = i.41_22 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:93:4] i = _23;
+  <D.2078>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:92:5] i.42_24 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:92:5] if (i.42_24 <= 6) goto <D.2077>; else goto <D.2071>;
+  <D.2071>:
+}
+
+
+void init_union_find ()
+[/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:122:1] {
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:123:8] i = 0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:123:2] goto <D.2084>;
+  <D.2083>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:127:13] i.43_1 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:127:17] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:127:13] union_find[i.43_1] = -1.0e+0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:125:4] i.44_2 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:125:4] _3 = i.44_2 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:125:4] i = _3;
+  <D.2084>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:124:5] i.45_4 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:124:5] if (i.45_4 <= 6) goto <D.2083>; else goto <D.2081>;
+  <D.2081>:
+}
+
+
+void union_sets ()
+[/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:133:1] {
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:134:16] y.46_1 = y;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:134:16] _2 = [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:134:16] union_find[y.46_1];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:134:4] _3 = (long unsigned int) _2;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:134:4] z = _3;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:136:8] k = 0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:136:2] goto <D.2090>;
+  <D.2089>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:140:16] k.47_4 = k;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:140:16] _5 = [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:140:16] union_find[k.47_4];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:140:20] z.48_6 = z;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:140:20] _7 = (double) z.48_6;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:140:5] if (_5 == _7) goto <D.2135>; else goto <D.2136>;
+  <D.2135>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:141:30] x.49_8 = x;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:141:14] k.50_9 = k;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:141:30] _10 = [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:141:30] union_find[x.49_8];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:141:18] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:141:14] union_find[k.50_9] = _10;
+  <D.2136>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:138:4] k.51_11 = k;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:138:4] _12 = k.51_11 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:138:4] k = _12;
+  <D.2090>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:137:5] k.52_13 = k;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:137:5] if (k.52_13 <= 6) goto <D.2089>; else goto <D.2087>;
+  <D.2087>:
+}
+
+
+TARGET_TYPE find (TARGET_INDEX node)
+[/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:148:1] {
+  TARGET_TYPE D.2137;
+
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:149:19] D.2137 = [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:149:19] union_find[node];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:149:19] return D.2137;
+}
+
+
+void make_set (TARGET_INDEX node)
+[/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:154:1] {
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:155:19] _1 = (double) node;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:155:19] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:155:12] union_find[node] = _1;
+}
+
+
+void count_edges ()
+[/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:172:1] {
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:173:8] i = 0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:173:2] goto <D.2106>;
+  <D.2105>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:177:9] i.53_1 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:177:9] j = i.53_1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:177:3] goto <D.2104>;
+  <D.2103>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:181:11] i.54_2 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:181:11] j.55_3 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:181:11] _4 = [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:181:11] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:181:8] a[i.54_2][j.55_3];
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:181:6] if (_4 != -1.0e+0) goto <D.2139>; else goto <D.2140>;
+  <D.2139>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:182:16] edge_number.56_5 = edge_number;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:182:16] _6 = edge_number.56_5 + 1.0e+0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:182:16] edge_number = _6;
+  <D.2140>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:179:5] j.57_7 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:179:5] _8 = j.57_7 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:179:5] j = _8;
+  <D.2104>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:178:6] j.58_9 = j;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:178:6] if (j.58_9 <= 6) goto <D.2103>; else goto <D.2101>;
+  <D.2101>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:175:4] i.59_10 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:175:4] _11 = i.59_10 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:175:4] i = _11;
+  <D.2106>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:174:5] i.60_12 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:174:5] if (i.60_12 <= 6) goto <D.2105>; else goto <D.2099>;
+  <D.2099>:
+}
+
+
+void kruskal ()
+[/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:193:1] {
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:194:2] count_edges ();
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:197:8] i = 0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:197:2] goto <D.2112>;
+  <D.2111>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:200:3] i.61_1 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:200:3] make_set (i.61_1);
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:199:4] i.62_2 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:199:4] _3 = i.62_2 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:199:4] i = _3;
+  <D.2112>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:198:5] i.63_4 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:198:5] if (i.63_4 <= 6) goto <D.2111>; else goto <D.2109>;
+  <D.2109>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:203:8] i = 0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:203:2] goto <D.2116>;
+  <D.2115>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:207:3] find_min ();
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:209:6] x.64_5 = x;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:209:6] _6 = find (x.64_5);
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:209:17] y.65_7 = y;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:209:17] _8 = find (y.65_7);
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:209:5] if (_6 != _8) goto <D.2141>; else goto <D.2142>;
+  <D.2141>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:210:4] union_sets ();
+  goto <D.2143>;
+  <D.2142>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:213:8] x.66_9 = x;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:213:8] y.67_10 = y;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:213:12] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:213:8] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:213:5] a[x.66_9][y.67_10] = -1.0e+0;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:214:8] y.68_11 = y;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:214:8] x.69_12 = x;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:214:12] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:214:8] [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:214:5] a[y.68_11][x.69_12] = -1.0e+0;
+  <D.2143>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:205:4] i.70_13 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:205:4] _14 = i.70_13 + 1;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:205:4] i = _14;
+  <D.2116>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:204:5] i.71_15 = i;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:204:5] _16 = (double) i.71_15;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:204:5] edge_number.72_17 = edge_number;
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:204:5] if (_16 < edge_number.72_17) goto <D.2115>; else goto <D.2113>;
+  <D.2113>:
+}
+
+
+void main ()
+[/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:221:1] {
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:222:2] make_non_oriented ();
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:223:2] init_union_find ();
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:225:5] _1 = is_connected ();
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:225:4] if (_1 != 0.0) goto <D.2144>; else goto <D.2145>;
+  <D.2144>:
+  [/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c:226:3] kruskal ();
+  <D.2145>:
+}
+
+

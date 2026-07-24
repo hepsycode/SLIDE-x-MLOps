@@ -1,0 +1,272 @@
+# SLIDE-x-ML Model Training Configuration
+# Specify which models to train with custom hyperparameters
+
+# Example configurations for different training scenarios
+
+# === Quick Test (fast models) ===
+quick:
+  - model_type: linear_regression
+    params: {}
+
+  - model_type: ridge
+    params:
+      alpha: 1.0
+
+  - model_type: random_forest
+    params:
+      n_estimators: 50
+      max_depth: 10
+
+# === Boosting Models ===
+boosting:
+  - model_type: gradient_boosting
+    params:
+      n_estimators: 100
+      max_depth: 5
+      learning_rate: 0.1
+
+  - model_type: xgboost
+    params:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      n_jobs: -1
+
+  - model_type: lightgbm
+    params:
+      n_estimators: 100
+      max_depth: 10
+      learning_rate: 0.1
+      n_jobs: -1
+
+  - model_type: catboost
+    params:
+      iterations: 100
+      depth: 6
+      learning_rate: 0.1
+
+# === Ensemble Models ===
+ensemble:
+  - model_type: random_forest
+    params:
+      n_estimators: 50 # 200
+      max_depth: 20
+      n_jobs: -1
+
+  - model_type: extra_trees
+    params:
+      n_estimators: 200
+      max_depth: 20
+      n_jobs: -1
+
+  - model_type: bagging
+    params:
+      n_estimators: 100
+      n_jobs: -1
+
+# === Linear Models ===
+linear:
+  - model_type: linear_regression
+    params: {}
+
+  - model_type: ridge
+    params:
+      alpha: 0.5
+
+  - model_type: lasso
+    params:
+      alpha: 0.5
+
+  - model_type: elastic_net
+    params:
+      alpha: 0.5
+      l1_ratio: 0.5
+
+# === All Models (default) ===
+all:
+  - model_type: linear_regression
+    params: {}
+
+  - model_type: ridge
+    params:
+      alpha: 1.0
+
+  - model_type: lasso
+    params:
+      alpha: 1.0
+
+  - model_type: elastic_net
+    params:
+      alpha: 1.0
+      l1_ratio: 0.5
+
+  - model_type: random_forest
+    params:
+      n_estimators: 100
+      max_depth: 20
+      n_jobs: -1
+
+  - model_type: gradient_boosting
+    params:
+      n_estimators: 100
+      max_depth: 5
+      learning_rate: 0.1
+
+  - model_type: xgboost
+    params:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      n_jobs: -1
+
+  - model_type: lightgbm
+    params:
+      n_estimators: 100
+      max_depth: 10
+      learning_rate: 0.1
+      n_jobs: -1
+
+  - model_type: catboost
+    params:
+      iterations: 100
+      depth: 6
+      learning_rate: 0.1
+
+# === Full Light (34 models - EXCLUDES: polynomial, quantile, theil_sen, lars) ===
+full_light:
+  # Linear Models (9 of 13 - excludes: lars, quantile, theil_sen, polynomial)
+  - model_type: linear_regression
+    params: {}
+  - model_type: ridge
+    params:
+      alpha: 1.0
+  - model_type: lasso
+    params:
+      alpha: 1.0
+  - model_type: elastic_net
+    params:
+      alpha: 1.0
+      l1_ratio: 0.5
+  - model_type: bayesian_ridge
+    params: {}
+  - model_type: huber
+    params: {}
+  - model_type: ransac
+    params: {}
+  - model_type: passive_aggressive
+    params: {}
+  - model_type: sgd
+    params: {}
+
+  # SVM (3)
+  # - model_type: svr
+  #   params: {}
+  # - model_type: linear_svr
+  #   params: {}
+  # - model_type: nu_svr
+  #   params: {}
+
+  # Neighbors (2)
+  - model_type: knn
+    params:
+      n_neighbors: 5
+  - model_type: radius_neighbors
+    params: {}
+
+  # Trees (2)
+  - model_type: decision_tree
+    params: {}
+  - model_type: extra_tree
+    params: {}
+
+  # Ensemble: Bagging (3)
+  - model_type: random_forest
+    params:
+      n_estimators: 100
+      max_depth: 20
+      n_jobs: -1
+  - model_type: extra_trees
+    params:
+      n_estimators: 100
+      max_depth: 20
+      n_jobs: -1
+  - model_type: bagging
+    params:
+      n_estimators: 50
+      n_jobs: -1
+
+  # Ensemble: Boosting (6)
+  - model_type: gradient_boosting
+    params:
+      n_estimators: 100
+      max_depth: 5
+      learning_rate: 0.1
+  - model_type: adaboost
+    params:
+      n_estimators: 100
+      learning_rate: 1.0
+  - model_type: hist_gradient_boosting
+    params:
+      max_iter: 100
+      max_depth: 10
+      learning_rate: 0.1
+  - model_type: xgboost
+    params:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      n_jobs: -1
+  - model_type: lightgbm
+    params:
+      n_estimators: 100
+      max_depth: 10
+      learning_rate: 0.1
+      n_jobs: -1
+  - model_type: catboost
+    params:
+      iterations: 100
+      depth: 6
+      learning_rate: 0.1
+
+  # Ensemble: Stacking (2)
+  # - model_type: stacking
+  #   params: {}
+  # - model_type: voting
+  #   params: {}
+
+  # Gaussian Process (1)
+  # - model_type: gaussian_process
+  #   params: {}
+
+  # Neural Network (1)
+  - model_type: mlp
+    params:
+      hidden_layer_sizes: [100]
+      max_iter: 500
+
+  # GLM (3)
+  # - model_type: gamma
+  #   params: {}
+  # - model_type: poisson
+  #   params: {}
+  # - model_type: tweedie
+  #   params: {}
+
+  # Bayesian (1)
+  # - model_type: ard
+  #   params: {}
+
+  # Kernel (1)
+  # - model_type: kernel_ridge
+  #   params: {}
+
+# === Custom Configuration ===
+# Add your own model configurations here
+# custom:
+#   - model_type: xgboost
+#     params:
+#       n_estimators: 500
+#       max_depth: 10
+#       learning_rate: 0.05
+#       subsample: 0.8
+#       colsample_bytree: 0.8

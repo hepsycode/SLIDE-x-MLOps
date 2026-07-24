@@ -1,0 +1,46 @@
+{
+  "_comment": "SLIDE-x-ML Batch Inference Configuration",
+  "_description": "This config controls SLIDE-x feature extraction and model inference (fast path)",
+
+  "benchmarkFolder": "/root/SLIDE-x/SLIDE-x-BENCH/my_benchmarks",
+
+  "optFlagsArr": ["-O0", "-O2", "-O3"],
+  "optNameFolderArr": ["O0", "O2", "O3"],
+
+  "filess": [
+    "benchmark1.c",
+    "benchmark2.c",
+    "benchmark3.c"
+  ],
+
+  "targets": [
+    "clockCycles",
+    "text",
+    "data",
+    "bss",
+    "assemblyInstr"
+  ],
+
+  "indexes": [0, 1, 2],
+
+  "simulations": 1,
+
+  "functions": [
+    "my_function_1",
+    "my_function_2",
+    "my_function_3"
+  ],
+
+  "isa": "arm",
+
+  "_feature_extraction_flags": "Control which SLIDE-x stages to execute",
+  "InputGen": 1,
+  "GCovExe": 1,
+  "FramaCExe": 1,
+  "SimExe": 0,
+
+  "_note_SimExe": "SimExe=0 for fast inference (no simulation), SimExe=1 for training with ground truth",
+
+  "parameters_json": "/path/to/custom/parameters.json",
+  "cmds_json": "/path/to/custom/cmds.json"
+}

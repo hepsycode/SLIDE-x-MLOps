@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  13600	    536	    488	  14624	   3920	/root/SLIDE-x/SLIDE-x-AGGR/KERNEL_DECIMAL_LEON3/kruskal//files/values_0/frst

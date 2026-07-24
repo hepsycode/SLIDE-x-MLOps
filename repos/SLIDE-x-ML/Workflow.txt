@@ -1,0 +1,32 @@
+C:\Users\vitto\Desktop\LAVORO-IMPORTANTE\SLIDE-x-MLOps\claude-slide-x\repos\SLIDE-x-ML\SLIDE-x-Feature-Engineering\SILDE-x-Data-Analysis\Dataset\GT:
+02/04/2026  01:04 AM        26,718,853 Armv4T_ground_truth.csv
+02/04/2026  01:09 AM         7,756,012 xc7a100t_1csg324_Artix_7_200_MHz_ground_truth.csv
+02/04/2026  01:02 AM        26,999,199 Atmega328p_ground_truth.csv
+02/04/2026  01:05 AM        35,582,354 Leon3_ground_truth.csv
+02/04/2026  01:06 AM        36,217,739 RiscV_ground_truth.csv
+02/04/2026  01:08 AM        28,877,780 Thumb_Armv6M_ground_truth.csv
+
+C:\Users\vitto\Desktop\LAVORO-IMPORTANTE\SLIDE-x-MLOps\claude-slide-x\repos\SLIDE-x-ML\SLIDE-x-Feature-Engineering\SILDE-x-Data-Analysis\Dataset\TrainTest:
+02/04/2026  01:04 AM       162,987,269 Armv4T_train_test.csv
+02/04/2026  01:09 AM       222,001,749 xc7a100t_1csg324_Artix_7_200_MHz_train_test.csv
+02/04/2026  01:03 AM       173,452,022 Atmega328p_train_test.csv
+02/04/2026  01:05 AM       219,850,089 Leon3_train_test.csv
+02/04/2026  01:07 AM       203,889,529 RiscV_train_test.csv
+02/04/2026  01:08 AM       163,716,750 Thumb_Armv6M_train_test.csv
+
+Prendere questi dati, avviare una pipeline di training di ML, tutto con servizi docker:
+
+Data Ingestion & Preparation: Gathering data from sources (APIs, databases) and cleaning it by handling missing values and inconsistencies. Use PostgresQL in docker
+Feature Engineering: Selecting relevant features. Python code in container docker for semi-automatic feature analysis, importance and selection.
+Data Splitting: Dividing data into training, validation, and test sets to ensure unbiased evaluation, and save in PostgresQL DB. Save also ground truth data for production results analysis.
+
+ML Models to consider: Linear Regression, Decision Trees, Random Forests, Support Vector Machines (SVM), K-Nearest Neighbors (KNN), Gradient Boosting, Neural Networks, XGBoost (Extreme Gradient Boosting), 
+LightGBM (Light Gradient Boosting Machine).
+Preprocessing: Preprocessing for transforming the data(e.g., normalization, encoding) to enhance model performance. Python container with preprocessing code. 
+Model Training: Training the algorithm on the preprocessed data, often involving hyperparameter tuning. 
+Evaluation & Registry: Testing the model against metrics (accuracy, precision, recall) and saving the best version in a model registry.
+
+Automation & Deployment: Using Apache Airflow to automate the entire process for CI/CD. Use AutoML approach for automating all the steps. Use MinIo for saving raw, cleaned, and preprocessed data. 
+Organize MinIo in a right manner. Use Feast for feature store, redis as a cache system, BentoML and MLFlow for model registry, training and inference. 
+
+Organizza tutto al meglio. 

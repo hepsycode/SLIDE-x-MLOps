@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slidex-ml"
+version = "1.0.0"
+description = "MLOps pipeline for SLIDE-x embedded systems performance prediction"
+readme = "README.md"
+license = {text = "GPL-3.0"}
+requires-python = ">=3.11"
+authors = [
+    {name = "SLIDE-x Team"}
+]
+keywords = ["mlops", "embedded-systems", "machine-learning", "slide-x", "automl"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    # Core ML
+    "scikit-learn>=1.5.1",
+    "pandas>=2.2.3",
+    "numpy>=1.26.4",
+    "pyarrow>=15.0.2",
+
+    # MLOps
+    "mlflow==2.15.1",
+    "bentoml>=1.2.0",
+    "feast>=0.39.1",
+    "evidently>=0.4.30",
+
+    # CLI
+    "typer>=0.12.3",
+
+    # Notebook execution
+    "papermill>=2.6.0",
+    "jupyter>=1.0.0",
+
+    # Storage
+    "minio",
+    "psycopg2-binary",
+    "redis",
+
+    # Config
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.3.4",
+    "pyyaml>=6.0",
+
+    # Boosting models
+    "xgboost",
+    "lightgbm",
+    "catboost",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "black>=24.0.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+]
+
+airflow = [
+    "apache-airflow>=2.9.0",
+]
+
+all = [
+    "slidex-ml[dev,airflow]",
+]
+
+[project.scripts]
+slidex-ml = "cli.main:main"
+
+[project.urls]
+Repository = "https://github.com/hepsycode/SLIDE-x-ML"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["config*", "services*", "cli*", "feature_store*", "dags*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "W"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=services --cov-report=term-missing"

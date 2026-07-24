@@ -1,0 +1,3 @@
+id,clockCycles,assemblyInstr,cacheHit,cacheHitInstr,cacheHitData,MOPS,MIPS,MFLOPS,cInstr,cGimple,cReleaseSSA,cOptimized,LineExe,BranchesExe,OnceEe,CallExe,cc4cs,cc4ir,cc4ssa,cc4opt
+values_0,37446,17652,98.0,98.4,92.1,23.57,21.73,1.84,3213,12244,9251,7111,100.00,91.30,78.26,90.00,11.655,3.058,4.048,5.266
+values_1,332860,164753,99.7,99.8,97.7,24.75,22.51,2.24,28474,114874,86525,62356,100.00,91.30,78.26,90.00,11.690,2.898,3.847,5.338

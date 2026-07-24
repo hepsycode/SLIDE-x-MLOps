@@ -1,0 +1,362 @@
+version: "3.9"
+
+networks:
+  mlops-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  minio_data:
+  redis_data:
+  feast_registry:
+  airflow_logs:
+  bentoml_models:
+
+services:
+  # ==========================================================================
+  # Infrastructure Services
+  # ==========================================================================
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    networks:
+      - mlops-net
+    environment:
+      POSTGRES_USER: mlops
+      POSTGRES_PASSWORD: mlops
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mlops -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    networks:
+      - mlops-net
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9000/minio/health/live || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  minio-init:
+    image: minio/mc:latest
+    restart: "no"
+    networks:
+      - mlops-net
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 minioadmin minioadmin &&
+      mc mb -p local/raw || true &&
+      mc mb -p local/cleaned || true &&
+      mc mb -p local/features || true &&
+      mc mb -p local/artifacts || true &&
+      mc mb -p local/reports || true &&
+      mc mb -p local/mlflow || true &&
+      mc anonymous set download local/mlflow || true
+      "
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - mlops-net
+    volumes:
+      - redis_data:/data
+      - ./infrastructure/redis/redis.conf:/usr/local/etc/redis/redis.conf
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ==========================================================================
+  # MLOps Platform Services
+  # ==========================================================================
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: docker/mlflow/Dockerfile
+    restart: unless-stopped
+    networks:
+      - mlops-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      MLFLOW_BACKEND_STORE_URI: postgresql://mlops:mlops@postgres:5432/mlflow
+      MLFLOW_DEFAULT_ARTIFACT_ROOT: s3://mlflow/
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      MLFLOW_S3_IGNORE_TLS: "true"
+    ports:
+      - "5000:5000"
+
+  feast:
+    image: feastdev/feature-server:0.39.1
+    restart: unless-stopped
+    networks:
+      - mlops-net
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./src/slidex/features/feast_repo:/feature_repo
+      - feast_registry:/feature_repo/registry
+    command: ["feast", "serve", "--host", "0.0.0.0", "--port", "6566"]
+    working_dir: /feature_repo
+    ports:
+      - "6566:6566"
+
+  # ==========================================================================
+  # Orchestration
+  # ==========================================================================
+
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/airflow/Dockerfile
+    restart: unless-stopped
+    networks:
+      - mlops-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://mlops:mlops@postgres:5432/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      PYTHONPATH: /app/src
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      MLFLOW_S3_IGNORE_TLS: "true"
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+    volumes:
+      - ./orchestration/airflow/dags:/opt/airflow/dags
+      - ./src:/app/src
+      - ./configs:/app/configs
+      - ./data:/app/data
+      - ./monitoring:/app/monitoring
+      - airflow_logs:/opt/airflow/logs
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8081:8080"
+    command:
+      [
+        "bash",
+        "-lc",
+        "airflow db migrate && airflow users create --username airflow --password airflow --firstname a --lastname a --role Admin --email a@a.com || true && airflow standalone"
+      ]
+
+  # ==========================================================================
+  # Application Services
+  # ==========================================================================
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    restart: unless-stopped
+    networks:
+      - mlops-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mlflow:
+        condition: service_started
+    environment:
+      PYTHONPATH: /app/src
+      ENV: production
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: mlops
+      POSTGRES_PASSWORD: mlops
+      POSTGRES_DATABASE: slidex
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      MLFLOW_S3_IGNORE_TLS: "true"
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+    volumes:
+      - ./src:/app/src
+      - ./configs:/app/configs
+    ports:
+      - "8000:8000"
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/worker/Dockerfile
+    restart: unless-stopped
+    networks:
+      - mlops-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      mlflow:
+        condition: service_started
+    environment:
+      PYTHONPATH: /app/src
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: mlops
+      POSTGRES_PASSWORD: mlops
+      POSTGRES_DATABASE: slidex
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      MLFLOW_S3_IGNORE_TLS: "true"
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+    volumes:
+      - ./src:/app/src
+      - ./configs:/app/configs
+      - ./data:/app/data
+      - ./monitoring:/app/monitoring
+      - ./repos:/app/repos:ro
+    command: ["tail", "-f", "/dev/null"]
+
+  serving:
+    build:
+      context: .
+      dockerfile: docker/serving/Dockerfile
+    restart: unless-stopped
+    networks:
+      - mlops-net
+    depends_on:
+      mlflow:
+        condition: service_started
+      minio:
+        condition: service_healthy
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      MLFLOW_S3_IGNORE_TLS: "true"
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+      BENTOML_HOME: /bentoml
+      PYTHONPATH: /app
+    volumes:
+      - ./repos/SLIDE-x-ML:/app
+      - bentoml_models:/bentoml
+    ports:
+      - "3000:3000"
+    command: ["tail", "-f", "/dev/null"]
+
+  # ==========================================================================
+  # SLIDE-x-ML Service
+  # ==========================================================================
+
+  slidex-ml:
+    build:
+      context: ./repos/SLIDE-x-ML
+      dockerfile: Dockerfile
+    container_name: slidex-ml
+    restart: unless-stopped
+    networks:
+      - mlops-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mlflow:
+        condition: service_started
+      slidex-ingestion:
+        condition: service_started
+    environment:
+      PYTHONPATH: /app
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+      MINIO_BUCKET: slidex
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: mlops
+      POSTGRES_PASSWORD: mlops
+      POSTGRES_DATABASE: slidex
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      MLFLOW_S3_IGNORE_TLS: "true"
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+      BENTOML_HOME: /bentoml
+    volumes:
+      - ./repos/SLIDE-x-ML:/app
+      - ./repos/SLIDE-x:/SLIDE-x
+      - ./data:/app/data
+      - bentoml_models:/bentoml
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: ["tail", "-f", "/dev/null"]
+
+  # ==========================================================================
+  # SLIDE-x Simulator (Keep existing)
+  # ==========================================================================
+
+  slidex-ingestion:
+    build:
+      context: .
+      dockerfile: docker/slidex-ingestion/Dockerfile
+    container_name: slidex-ingestion
+    networks:
+      - mlops-net
+    restart: unless-stopped
+    volumes:
+      - ./repos/SLIDE-x:/root/SLIDE-x
+      - ./repos/tsim-eval:/root/tsim-eval
+      - ./repos/SLIDE-x-ML:/repos/SLIDE-x-ML
+    command: ["tail", "-f", "/dev/null"]

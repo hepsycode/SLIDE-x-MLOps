@@ -1,0 +1,40 @@
+
+ TSIM3 LEON3 SPARC simulator, version 3.1.13 (evaluation version)
+
+ Copyright (C) 2025, Frontgrade Gaisler - all rights reserved.
+ This software may only be used with a valid license.
+ For latest updates, go to https://www.gaisler.com/
+ Comments or bug-reports to support@gaisler.com
+
+ This TSIM evaluation version will expire 2026-04-24
+
+Number of CPUs: 2
+system frequency: 50.000 MHz
+icache: 1 * 4 KiB, 16 bytes/line (4 KiB total)
+dcache: 1 * 4 KiB, 16 bytes/line (4 KiB total)
+Allocated 8192 KiB SRAM memory, in 1 bank at 0x40000000
+Allocated 32 MiB SDRAM memory, in 1 bank at 0x60000000
+Allocated 8192 KiB ROM memory at 0x00000000
+section: .text, addr: 0x40000000, size: 13632 bytes
+section: .rodata, addr: 0x40003540, size: 64 bytes
+section: .data, addr: 0x40003580, size: 1496 bytes
+read 266 symbols
+
+
+  Initializing and starting from 0x40000000
+
+  Program exited normally on CPU 0.
+  Merged performance statistics for all started CPUs:
+   Cycles       :    408720
+   Instructions :    231938
+   Overall CPI  :      1.76
+   CPU performance (50.0 MHz)  :  28.37 MOPS (27.29 MIPS, 1.09 MFLOPS)
+   Cache hit rate              :   99.8 % (inst: 99.9, data: 99.2)
+   Simulated time              :   8.17 ms
+   Processor utilisation       : 100.00 %
+
+  Performance of the simulator:
+   Real-time performance       : 210.09 %
+   Simulator performance       :  59.61 MIPS
+   Used time (sys + user)      :   0.00 s
+

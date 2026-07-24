@@ -1,0 +1,139 @@
+[kernel:pp] 
+  preprocessing with "gcc -E -C -I. -I/tmp/__fc_machdep120657.dir -I/root/.opam/default/share/frama-c/share/libc -D__FRAMAC__ -dD -nostdinc -Wno-builtin-macro-redefined -Wno-unknown-warning-option '-I/root/SLIDE-x/SLIDE-x-AGGR/KERNEL_DECIMAL_LEON3/kruskal/includes/' '-I/root/SLIDE-x/SLIDE-x-AGGR/KERNEL_DECIMAL_LEON3/kruskal/includes/values_0' '-I/root/SLIDE-x/SLIDE-x-CORE' '/root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c' -o '/tmp/frst.c1e1352.i'"
+[kernel] Parsing /root/SLIDE-x//SLIDE-x-BENCH/KERNEL/kruskal/frst.c (with preprocessing)
+[metrics] Halstead metrics
+  ================
+  Total operators: 444 
+  Distinct operators: 33 
+  Total_operands: 238 
+  Distinct operands: 79 
+  Program length: 682 
+  Vocabulary size: 112 
+  Program volume: 4642.62 
+  Effort: 230779.16 
+  Program level: 0.02 
+  Difficulty level: 49.71 
+  Time to implement: 12821.06 
+  Bugs delivered: 1.25 
+  
+  
+  Global statistics (Halstead)
+  ============================
+  Operators
+  ---------
+    typedef: 30
+    array: 3
+    break: 1
+    if: 8
+    for: 12
+    return: 3
+    ): 20
+    ,: 56
+    {: 13
+    (: 20
+    }: 13
+    []: 33
+    ;: 62
+    &&: 3
+    ++: 13
+    -: 39
+    !=: 6
+    ==: 2
+    <: 13
+    =: 25
+    *=: 1
+    <=: 1
+    TARGET_TYPE: 3
+    double : 2
+    uint64_t: 1
+    short: 4
+    long: 16
+    int: 4
+    signed: 10
+    TARGET_INDEX: 6
+    unsigned: 14
+    char: 6
+    enum  { size = 7 }: 1
+    
+  Operands
+  --------
+    fc_stdlib: 4
+    a: 14
+    find: 2
+    count_edges: 1
+    min: 4
+    k: 14
+    edge_number: 3
+    z: 10
+    find_min: 1
+    y: 7
+    union_sets: 1
+    make_set: 1
+    node: 3
+    union_find: 8
+    is_connected: 1
+    x: 7
+    pop: 2
+    init_union_find: 1
+    j: 19
+    size: 15
+    push: 2
+    make_non_oriented: 1
+    kruskal: 1
+    i: 32
+    9086683571368704393: 1
+    5450833730183581310: 1
+    5238177563411138081: 1
+    228038439709436814: 1
+    7624304105137398449: 1
+    1322818616838581323: 1
+    4031682887406912820: 1
+    8463046251437234322: 1
+    366876563849139224: 1
+    5042256695084059815: 1
+    630314132095417480: 1
+    127: 1
+    5039995503015587812: 1
+    219397182215168409: 1
+    9056695670207128398: 1
+    1: 11
+    7: 1
+    4104805815986316760: 1
+    7091478932914893624: 1
+    3984936488845215419: 1
+    1444857153831602810: 1
+    2552620173727121821: 1
+    5838086272979654398: 1
+    6154676483965928316: 1
+    1923256800297798215: 1
+    7647642651102911146: 1
+    4801341950084296770: 1
+    3690389344736066031: 1
+    "/root/.opam/default/share/frama-c/share/libc/stdint.h": 1
+    8391792099949424267: 1
+    2470942693723466153: 1
+    2585332940993103558: 1
+    3997257624524469323: 1
+    4760857629479650466: 1
+    2971275907795056648: 1
+    8842036648583376439: 1
+    1435655140025128313: 1
+    2740414975301003518: 1
+    1139016792462069234: 1
+    4481876944797320610: 1
+    8034272189495479250: 1
+    5399733950525554725: 1
+    3573205899822914573: 1
+    5377027902980756573: 1
+    5895960005558006300: 1
+    6235321901420987289: 1
+    1318560412341460760: 1
+    5774156219224760278: 1
+    0: 20
+    123042202430040635: 1
+    3933123343559519206: 1
+    9085902570962801902: 1
+    "/root/.opam/default/share/frama-c/share/libc/__fc_define_intptr_t.h": 1
+    8952340869540873266: 1
+    4695507304468710235: 1
+[extlib] Debug: not removing dir /tmp/__fc_machdep120657.dir
