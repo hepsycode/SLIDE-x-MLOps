@@ -304,18 +304,6 @@ per-candidate timing CSVs under
 - **Trained models** — registered in MLflow (backed by PostgreSQL + MinIO) and, optionally,
   packaged via BentoML; they are produced at runtime and are not committed as loose files.
 
-**Committed to Git:** all source code and configuration, the per-folder READMEs, the SLIDE-x
-timing CSVs (~2.6 MB, needed for E5), the raw **`dataset/`** (~1.1 GB) and the full
-**`reports/`** tree (~1.5 GB) — so the paper's inputs and exported results are available
-directly in this repository, no external download required. **Generated at runtime (not
-versioned):** MinIO buckets, MLflow runs, parquet splits, and BentoML models.
-
-> **Note.** The only dataset item left out of Git is the superseded
-> `dataset/OLD/` folder (older `*_train_test.csv` exports that are not used by the current
-> pipeline and contain files above GitHub's 100 MB per-file limit). Everything the paper
-> pipeline reads is committed. Every file under `reports/` can also be regenerated locally
-> with the commands above.
-
 ## Configuration
 
 - **Environment variables** — [`.env.example`](.env.example) (copy to `.env`). Contains
