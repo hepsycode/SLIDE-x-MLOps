@@ -290,29 +290,6 @@ ground-truth predictions, and E5 from the pipeline timing logs plus the SLIDE-x
 per-candidate timing CSVs under
 `repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/timing/`.
 
-## Reproducing paper tables and figures
-
-This repository regenerates the **experiment artifacts** under
-`repos/SLIDE-x-ML/reports/`. The paper's LaTeX **tables** and **figures** are then produced
-by a separate extraction step that reads those reports (dataset summary, RQ1 accuracy,
-RQ1 ranking, model post-hoc, RQ2 speedup, RQ3 drift/recovery, null-hypothesis table, and
-the enhanced figures). That extraction step ships with the **paper LaTeX sources**, not
-with this code repository.
-
-| Paper artifact | Source reports (this repo) | Produced by (paper extraction) |
-|----------------|----------------------------|--------------------------------|
-| Table 3 (dataset summary) | raw CSVs in `SLIDE-x-00-Ingestion/.../dataset/` | `01_dataset_summary.py` |
-| Table 6 / Figure 8 (RQ1 accuracy) | `reports/<isa>/*_groundtruth_all_models.csv` | `02_rq1_accuracy.py` |
-| Figure 9 (E2 leakage optimism) | `reports/<isa>/` vs `reports/<isa>-random/` | `04_rq1_split_ablation.py` |
-| Table 6 ranking cols / Figure 10 (E4) | `reports/<isa>/*_groundtruth_predictions.csv` | `03_rq1_ranking.py` |
-| Table 8 / Figures 14–15 (RQ2 speedup) | `reports/<isa>/*_pipeline_timing.csv` + timing CSVs | `05_rq2_speedup.py` |
-| Tables 9–10 / Figure 16 (RQ3) | `reports/<isa>-preshift/`, `-postshift/`, `-drift/` | `06_rq3_drift.py` |
-
-> If you only have this code repository, you can regenerate every file under `reports/`
-> using the commands in the previous section, but reproducing the exact LaTeX tables and
-> figures additionally requires the paper's extraction scripts. This dependency is stated
-> explicitly rather than shipped as a broken path.
-
 ## Data, models and experimental artifacts
 
 - **Raw dataset** — `repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/`
