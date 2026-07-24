@@ -1,0 +1,108 @@
+step,description,start_time,end_time,duration_seconds
+1,Merge CSV & FUNCTION-based split,2026-07-23T13:32:58.124880,2026-07-23T13:33:02.464767,4.34
+2,Upload to MinIO,2026-07-23T13:33:02.464838,2026-07-23T13:33:14.441842,11.98
+3,Prepare training splits (train/val/test parquet),2026-07-23T13:33:14.441906,2026-07-23T13:33:17.734464,3.29
+4.1.random_forest,Train text/random_forest,2026-07-23T13:33:17.918334,2026-07-23T13:34:08.017736,50.1
+4.1.xgboost,Train text/xgboost,2026-07-23T13:34:08.017736,2026-07-23T13:34:16.509135,8.49
+4.1.lightgbm,Train text/lightgbm,2026-07-23T13:34:16.509135,2026-07-23T13:34:18.169283,1.66
+4.1.gradient_boosting,Train text/gradient_boosting,2026-07-23T13:34:18.169283,2026-07-23T13:36:35.912115,137.74
+4.1.catboost,Train text/catboost,2026-07-23T13:36:35.912116,2026-07-23T13:36:37.740709,1.83
+4.1.ridge,Train text/ridge,2026-07-23T13:36:37.740709,2026-07-23T13:36:39.870239,2.13
+4.1.lasso,Train text/lasso,2026-07-23T13:36:39.870239,2026-07-23T13:37:02.163934,22.29
+4.1.elastic_net,Train text/elastic_net,2026-07-23T13:37:02.163934,2026-07-23T13:37:24.698780,22.53
+4.1.linear_regression,Train text/linear_regression,2026-07-23T13:37:24.698780,2026-07-23T13:37:27.907837,3.21
+4.1,Train text (9 models),2026-07-23T13:33:17.918334,2026-07-23T13:58:39.010989,1521.09
+4.2.random_forest,Train data/random_forest,2026-07-23T13:58:39.011038,2026-07-23T13:59:32.939795,53.93
+4.2.xgboost,Train data/xgboost,2026-07-23T13:59:32.939795,2026-07-23T13:59:36.894880,3.96
+4.2.lightgbm,Train data/lightgbm,2026-07-23T13:59:36.894880,2026-07-23T13:59:38.573141,1.68
+4.2.gradient_boosting,Train data/gradient_boosting,2026-07-23T13:59:38.573141,2026-07-23T14:01:56.822786,138.25
+4.2.catboost,Train data/catboost,2026-07-23T14:01:56.822786,2026-07-23T14:01:58.804603,1.98
+4.2.elastic_net,Train data/elastic_net,2026-07-23T14:01:58.804603,2026-07-23T14:02:13.698331,14.89
+4.2.ridge,Train data/ridge,2026-07-23T14:02:13.698331,2026-07-23T14:02:15.908852,2.21
+4.2.lasso,Train data/lasso,2026-07-23T14:02:15.908852,2026-07-23T14:02:36.102076,20.19
+4.2.linear_regression,Train data/linear_regression,2026-07-23T14:02:36.102076,2026-07-23T14:02:39.331653,3.23
+4.2,Train data (9 models),2026-07-23T13:58:39.011038,2026-07-23T14:23:53.220670,1514.21
+4.3.random_forest,Train bss/random_forest,2026-07-23T14:23:53.220690,2026-07-23T14:24:34.350453,41.13
+4.3.xgboost,Train bss/xgboost,2026-07-23T14:24:34.350453,2026-07-23T14:24:42.367104,8.02
+4.3.lightgbm,Train bss/lightgbm,2026-07-23T14:24:42.367104,2026-07-23T14:24:44.224452,1.86
+4.3.gradient_boosting,Train bss/gradient_boosting,2026-07-23T14:24:44.224452,2026-07-23T14:27:04.627559,140.4
+4.3.catboost,Train bss/catboost,2026-07-23T14:27:04.627559,2026-07-23T14:27:06.591775,1.96
+4.3.ridge,Train bss/ridge,2026-07-23T14:27:06.591775,2026-07-23T14:27:08.739586,2.15
+4.3.elastic_net,Train bss/elastic_net,2026-07-23T14:27:08.739586,2026-07-23T14:27:27.311192,18.57
+4.3.lasso,Train bss/lasso,2026-07-23T14:27:27.311192,2026-07-23T14:27:46.750311,19.44
+4.3.linear_regression,Train bss/linear_regression,2026-07-23T14:27:46.750311,2026-07-23T14:27:49.699780,2.95
+4.3,Train bss (9 models),2026-07-23T14:23:53.220690,2026-07-23T14:47:50.449134,1437.23
+4.4.random_forest,Train clockCycles/random_forest,2026-07-23T14:47:50.449156,2026-07-23T14:49:01.864091,71.41
+4.4.xgboost,Train clockCycles/xgboost,2026-07-23T14:49:01.864091,2026-07-23T14:49:05.623156,3.76
+4.4.lightgbm,Train clockCycles/lightgbm,2026-07-23T14:49:05.623156,2026-07-23T14:49:07.097761,1.47
+4.4.gradient_boosting,Train clockCycles/gradient_boosting,2026-07-23T14:49:07.097761,2026-07-23T14:51:26.987632,139.89
+4.4.catboost,Train clockCycles/catboost,2026-07-23T14:51:26.987632,2026-07-23T14:51:28.941551,1.95
+4.4.elastic_net,Train clockCycles/elastic_net,2026-07-23T14:51:28.941551,2026-07-23T14:51:50.738785,21.8
+4.4.ridge,Train clockCycles/ridge,2026-07-23T14:51:50.738785,2026-07-23T14:51:52.702082,1.96
+4.4.lasso,Train clockCycles/lasso,2026-07-23T14:51:52.702082,2026-07-23T14:52:12.994030,20.29
+4.4.linear_regression,Train clockCycles/linear_regression,2026-07-23T14:52:12.994030,2026-07-23T14:52:16.229220,3.24
+4.4,Train clockCycles (9 models),2026-07-23T14:47:50.449156,2026-07-23T15:15:32.968263,1662.52
+4.5.random_forest,Train assemblyInstr/random_forest,2026-07-23T15:15:32.968293,2026-07-23T15:16:47.262440,74.29
+4.5.xgboost,Train assemblyInstr/xgboost,2026-07-23T15:16:47.262440,2026-07-23T15:16:50.278618,3.02
+4.5.lightgbm,Train assemblyInstr/lightgbm,2026-07-23T15:16:50.278618,2026-07-23T15:16:51.490977,1.21
+4.5.gradient_boosting,Train assemblyInstr/gradient_boosting,2026-07-23T15:16:51.490977,2026-07-23T15:19:14.186374,142.7
+4.5.catboost,Train assemblyInstr/catboost,2026-07-23T15:19:14.186374,2026-07-23T15:19:15.992224,1.81
+4.5.elastic_net,Train assemblyInstr/elastic_net,2026-07-23T15:19:15.992224,2026-07-23T15:19:33.406925,17.41
+4.5.ridge,Train assemblyInstr/ridge,2026-07-23T15:19:33.406925,2026-07-23T15:19:35.936735,2.53
+4.5.lasso,Train assemblyInstr/lasso,2026-07-23T15:19:35.936735,2026-07-23T15:19:54.760282,18.82
+4.5.linear_regression,Train assemblyInstr/linear_regression,2026-07-23T15:19:54.760282,2026-07-23T15:19:58.031215,3.27
+4.5,Train assemblyInstr (9 models),2026-07-23T15:15:32.968293,2026-07-23T15:43:11.634001,1658.67
+4,Train 5 targets (profile: all),2026-07-23T13:33:17.734531,2026-07-23T15:43:11.691824,7793.96
+5.text.random_forest,GT eval text/random_forest,2026-07-23T15:43:14.347653,2026-07-23T15:43:14.444130,0.1
+5.text.xgboost,GT eval text/xgboost,2026-07-23T15:43:15.540490,2026-07-23T15:43:15.559240,0.02
+5.text.lightgbm,GT eval text/lightgbm,2026-07-23T15:43:15.796183,2026-07-23T15:43:15.823160,0.03
+5.text.gradient_boosting,GT eval text/gradient_boosting,2026-07-23T15:43:16.043776,2026-07-23T15:43:16.112140,0.07
+5.text.catboost,GT eval text/catboost,2026-07-23T15:43:17.658633,2026-07-23T15:43:17.671460,0.01
+5.text.ridge,GT eval text/ridge,2026-07-23T15:43:17.838726,2026-07-23T15:43:17.875955,0.04
+5.text.lasso,GT eval text/lasso,2026-07-23T15:43:18.339149,2026-07-23T15:43:18.382448,0.04
+5.text.elastic_net,GT eval text/elastic_net,2026-07-23T15:43:19.075840,2026-07-23T15:43:19.130006,0.05
+5.text.linear_regression,GT eval text/linear_regression,2026-07-23T15:43:19.623184,2026-07-23T15:43:19.668278,0.05
+5.text.breakdowns,Categorical breakdowns text,2026-07-23T15:43:20.148503,2026-07-23T15:43:26.347486,6.2
+5.data.random_forest,GT eval data/random_forest,2026-07-23T15:43:26.839273,2026-07-23T15:43:26.935965,0.1
+5.data.xgboost,GT eval data/xgboost,2026-07-23T15:43:27.809949,2026-07-23T15:43:27.824864,0.01
+5.data.lightgbm,GT eval data/lightgbm,2026-07-23T15:43:28.019470,2026-07-23T15:43:28.042502,0.02
+5.data.gradient_boosting,GT eval data/gradient_boosting,2026-07-23T15:43:28.284571,2026-07-23T15:43:28.346903,0.06
+5.data.catboost,GT eval data/catboost,2026-07-23T15:43:29.783826,2026-07-23T15:43:29.797549,0.01
+5.data.elastic_net,GT eval data/elastic_net,2026-07-23T15:43:29.947013,2026-07-23T15:43:29.977182,0.03
+5.data.ridge,GT eval data/ridge,2026-07-23T15:43:30.430252,2026-07-23T15:43:30.470018,0.04
+5.data.lasso,GT eval data/lasso,2026-07-23T15:43:31.099783,2026-07-23T15:43:31.144991,0.05
+5.data.linear_regression,GT eval data/linear_regression,2026-07-23T15:43:31.631985,2026-07-23T15:43:31.672669,0.04
+5.data.breakdowns,Categorical breakdowns data,2026-07-23T15:43:32.129112,2026-07-23T15:43:38.329859,6.2
+5.bss.random_forest,GT eval bss/random_forest,2026-07-23T15:43:38.788771,2026-07-23T15:43:38.880332,0.09
+5.bss.xgboost,GT eval bss/xgboost,2026-07-23T15:43:39.704783,2026-07-23T15:43:39.718054,0.01
+5.bss.lightgbm,GT eval bss/lightgbm,2026-07-23T15:43:39.956758,2026-07-23T15:43:39.985059,0.03
+5.bss.gradient_boosting,GT eval bss/gradient_boosting,2026-07-23T15:43:40.240501,2026-07-23T15:43:40.301492,0.06
+5.bss.catboost,GT eval bss/catboost,2026-07-23T15:43:41.853257,2026-07-23T15:43:41.865811,0.01
+5.bss.ridge,GT eval bss/ridge,2026-07-23T15:43:42.016161,2026-07-23T15:43:42.046580,0.03
+5.bss.elastic_net,GT eval bss/elastic_net,2026-07-23T15:43:42.508487,2026-07-23T15:43:42.547137,0.04
+5.bss.lasso,GT eval bss/lasso,2026-07-23T15:43:43.120547,2026-07-23T15:43:43.160423,0.04
+5.bss.linear_regression,GT eval bss/linear_regression,2026-07-23T15:43:43.633837,2026-07-23T15:43:43.669142,0.04
+5.bss.breakdowns,Categorical breakdowns bss,2026-07-23T15:43:44.126949,2026-07-23T15:43:50.446604,6.32
+5.clockCycles.random_forest,GT eval clockCycles/random_forest,2026-07-23T15:43:50.836822,2026-07-23T15:43:50.931781,0.09
+5.clockCycles.xgboost,GT eval clockCycles/xgboost,2026-07-23T15:43:51.925064,2026-07-23T15:43:51.939558,0.01
+5.clockCycles.lightgbm,GT eval clockCycles/lightgbm,2026-07-23T15:43:52.182452,2026-07-23T15:43:52.202160,0.02
+5.clockCycles.gradient_boosting,GT eval clockCycles/gradient_boosting,2026-07-23T15:43:52.400691,2026-07-23T15:43:52.472243,0.07
+5.clockCycles.catboost,GT eval clockCycles/catboost,2026-07-23T15:43:53.857757,2026-07-23T15:43:53.871516,0.01
+5.clockCycles.elastic_net,GT eval clockCycles/elastic_net,2026-07-23T15:43:54.019801,2026-07-23T15:43:54.064230,0.04
+5.clockCycles.ridge,GT eval clockCycles/ridge,2026-07-23T15:43:54.652635,2026-07-23T15:43:54.706288,0.05
+5.clockCycles.lasso,GT eval clockCycles/lasso,2026-07-23T15:43:55.295660,2026-07-23T15:43:55.343750,0.05
+5.clockCycles.linear_regression,GT eval clockCycles/linear_regression,2026-07-23T15:43:55.829576,2026-07-23T15:43:55.878684,0.05
+5.clockCycles.breakdowns,Categorical breakdowns clockCycles,2026-07-23T15:43:56.347652,2026-07-23T15:44:02.299011,5.95
+5.assemblyInstr.random_forest,GT eval assemblyInstr/random_forest,2026-07-23T15:44:02.725992,2026-07-23T15:44:02.817334,0.09
+5.assemblyInstr.xgboost,GT eval assemblyInstr/xgboost,2026-07-23T15:44:03.883196,2026-07-23T15:44:03.896245,0.01
+5.assemblyInstr.lightgbm,GT eval assemblyInstr/lightgbm,2026-07-23T15:44:04.109558,2026-07-23T15:44:04.133550,0.02
+5.assemblyInstr.gradient_boosting,GT eval assemblyInstr/gradient_boosting,2026-07-23T15:44:04.351655,2026-07-23T15:44:04.410542,0.06
+5.assemblyInstr.catboost,GT eval assemblyInstr/catboost,2026-07-23T15:44:05.816923,2026-07-23T15:44:05.830485,0.01
+5.assemblyInstr.elastic_net,GT eval assemblyInstr/elastic_net,2026-07-23T15:44:05.987200,2026-07-23T15:44:06.017962,0.03
+5.assemblyInstr.ridge,GT eval assemblyInstr/ridge,2026-07-23T15:44:06.477495,2026-07-23T15:44:06.520848,0.04
+5.assemblyInstr.lasso,GT eval assemblyInstr/lasso,2026-07-23T15:44:07.248390,2026-07-23T15:44:07.286808,0.04
+5.assemblyInstr.linear_regression,GT eval assemblyInstr/linear_regression,2026-07-23T15:44:07.768305,2026-07-23T15:44:07.806134,0.04
+5.assemblyInstr.breakdowns,Categorical breakdowns assemblyInstr,2026-07-23T15:44:08.271337,2026-07-23T15:44:14.794231,6.52
+5,Ground truth evaluation (all models),2026-07-23T15:43:11.691905,2026-07-23T15:44:14.814191,63.12
+6,Generate CSV reports,2026-07-23T15:44:14.814261,2026-07-23T15:44:16.010751,1.2
+total,Total pipeline execution,2026-07-23T13:32:58.124828,2026-07-23T15:44:16.010784,7877.89

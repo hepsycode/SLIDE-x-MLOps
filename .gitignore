@@ -77,23 +77,10 @@ CLAUDE.md
 # NOTE: LICENSE and docs/ MUST be versioned in the replication package — do not
 # add them to this ignore list.
 
-# =============================================================================
-# Large experiment inputs/outputs — too big for the main GitHub repository.
-# The raw dataset (~2.4 GB) and the exported reports (~1.5 GB) contain individual
-# files above GitHub's 100 MB hard limit. Their CONTENT is git-ignored here and
-# must be distributed via Git LFS or an external archive (e.g. Zenodo); only the
-# explanatory README of each folder stays under version control so the structure
-# and retrieval instructions remain visible.
-# =============================================================================
-
-# Raw dataset (SLIDE-x merged CSVs, incl. the superseded OLD/ subfolder)
-repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/**
-!repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/README.md
-
-# Exported experiment reports (E1–E6 CSV/JSON/HTML artifacts + transient run logs)
-repos/SLIDE-x-ML/reports/**
-!repos/SLIDE-x-ML/reports/README.md
-
-# NOTE: the small SLIDE-x per-candidate timing CSVs used by the E5 speedup
-# analysis (~2.6 MB) are intentionally kept under version control:
-# repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/timing/
+# NOTE: the raw dataset and the exported reports ARE version-controlled in this
+# package. Files above GitHub's 100 MB per-file limit are handled with Git LFS
+# (see .gitattributes and the README "Data, models and experimental artifacts"
+# section). Only the transient run logs are ignored:
+repos/SLIDE-x-ML/reports/_chain_runner.log
+repos/SLIDE-x-ML/reports/_experiment_status.txt"repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/OLD/" 
+"repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/OLD/" 
