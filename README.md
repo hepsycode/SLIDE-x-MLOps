@@ -172,7 +172,7 @@ slide-x-mlops/
     │   ├── services/             #   ingestion / validation / feature_eng / training / eval / inference
     │   ├── scripts_paper/        #   E1–E6 experiment drivers (paper reproduction)
     │   ├── reports/              #   EXPORTED experiment artifacts (paper tables/figures source)
-    │   ├── SLIDE-x-00-Ingestion/ #   raw dataset CSVs (large; see notes)
+    │   ├── SLIDE-x-00-Ingestion/ #   raw dataset CSVs (included in this repository)
     │   └── config/settings.py    #   ISAs, targets, model catalog, thresholds
     └── tsim-eval/                 # TSIM LEON3 simulator distribution
 ```
@@ -293,7 +293,8 @@ per-candidate timing CSVs under
 ## Data, models and experimental artifacts
 
 - **Raw dataset** — `repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/`
-  (four CSVs per ISA: `KERNEL`/`RECIPE` × `DECIMAL`/`INT`). **~2.4 GB.**
+  (four CSVs per ISA: `KERNEL`/`RECIPE` × `DECIMAL`/`INT`). **~1.1 GB, included in this
+  repository.**
 - **SLIDE-x per-candidate timing** — `.../Collect_Raw_Data_AND_Clean/timing/` (used by E5).
 - **Exported reports** — `repos/SLIDE-x-ML/reports/<run>/` where `<run>` is `<isa>` (E1),
   `<isa>-random` (E2), `<isa>-engineered` (E3), `<isa>-preshift`/`-postshift`/`-drift`
@@ -303,19 +304,17 @@ per-candidate timing CSVs under
 - **Trained models** — registered in MLflow (backed by PostgreSQL + MinIO) and, optionally,
   packaged via BentoML; they are produced at runtime and are not committed as loose files.
 
-**Committed to Git:** the SLIDE-x timing CSVs (~2.6 MB, needed for E5), all source code,
-configuration, and per-folder READMEs. **Not committed (git-ignored, too large for GitHub):**
-the raw `dataset/` (~2.4 GB) and the `reports/` (~1.5 GB) — see the size note below.
-**Generated at runtime (not versioned):** MinIO buckets, MLflow runs, parquet splits, and
-BentoML models.
+**Committed to Git:** all source code and configuration, the per-folder READMEs, the SLIDE-x
+timing CSVs (~2.6 MB, needed for E5), the raw **`dataset/`** (~1.1 GB) and the full
+**`reports/`** tree (~1.5 GB) — so the paper's inputs and exported results are available
+directly in this repository, no external download required. **Generated at runtime (not
+versioned):** MinIO buckets, MLflow runs, parquet splits, and BentoML models.
 
-> **Size caveat.** The raw dataset (~2.4 GB) and reports (~1.5 GB) contain individual files
-> above GitHub's 100 MB hard limit, so their content is **git-ignored** (each folder keeps
-> only a tracked `README.md`). Distribute them via **Git LFS** or an **external archive
-> (e.g. Zenodo)** and add the link in
-> [`repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/README.md`](repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/README.md)
-> and [`repos/SLIDE-x-ML/reports/README.md`](repos/SLIDE-x-ML/reports/README.md). Every file
-> under `reports/` can also be regenerated locally with the commands above.
+> **Note.** The only dataset item left out of Git is the superseded
+> `dataset/OLD/` folder (older `*_train_test.csv` exports that are not used by the current
+> pipeline and contain files above GitHub's 100 MB per-file limit). Everything the paper
+> pipeline reads is committed. Every file under `reports/` can also be regenerated locally
+> with the commands above.
 
 ## Configuration
 
@@ -357,10 +356,10 @@ BentoML models.
   the reported `T_train`/`T_fast`/`T_tool` and the break-even formula let you recompute the
   curves for a different machine. Regenerating the raw dataset requires external ISS/HLS
   toolchains that are not redistributed here.
-- **Large artifacts.** The raw dataset (~2.4 GB) and `reports/` (~1.5 GB) are git-ignored
-  (they exceed GitHub's file/repo limits); distribute them via Git LFS or an external
-  archive (e.g. Zenodo). The folders retain a tracked `README.md` with retrieval
-  instructions, and `reports/` is fully regenerable from the commands above.
+- **Large artifacts.** The raw dataset (~1.1 GB) and `reports/` (~1.5 GB) are committed to
+  this repository, so the repo is large (~2.6 GB); a full clone downloads them. Only the
+  superseded `dataset/OLD/` exports are excluded. `reports/` is also fully regenerable from
+  the commands above.
 
 ## Troubleshooting
 

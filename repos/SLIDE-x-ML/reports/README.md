@@ -5,12 +5,12 @@ LaTeX tables and figures are extracted from (see the *Reproducing paper tables a
 section of the [root README](../../../README.md)). They are bind-mounted from the
 `slidex-ml` container to this host folder.
 
-> **Not committed to the main Git repository.** These artifacts total **~1.5 GB** (some
-> files above GitHub's 100 MB limit), so their content is git-ignored
-> (see [`../../../.gitignore`](../../../.gitignore)); this `README.md` is the only tracked
-> file here. Regenerate them with the [`../scripts_paper/`](../scripts_paper/) drivers, or
-> distribute the released set via **Git LFS** or an **external archive (e.g. Zenodo)**:
-> `<add link here>`.
+> **Committed to this repository.** These artifacts (~1.5 GB, all individual files under
+> GitHub's 100 MB limit) are version-controlled here, so the paper's exported results are
+> available directly. Only the transient run logs (`_experiment_status.txt`,
+> `_chain_runner.log`) are git-ignored (see [`../../../.gitignore`](../../../.gitignore)).
+> The whole tree can also be regenerated with the [`../scripts_paper/`](../scripts_paper/)
+> drivers.
 
 ## Run directories
 

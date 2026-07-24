@@ -1,14 +1,14 @@
-# `dataset/` — Raw SLIDE-x dataset (large, distributed externally)
+# `dataset/` — Raw SLIDE-x dataset (included in this repository)
 
 Raw merged CSVs produced by SLIDE-x — the **input** to the paper's pipeline (E1). Four files
 per ISA following the pattern `<ISA>-<SUITE>-<TYPE>.csv` where `SUITE ∈ {KERNEL, RECIPE}` and
 `TYPE ∈ {DECIMAL, INT}`, e.g. `Arm-KERNEL-INT.csv`.
 
-> **This folder's data files are NOT committed to the main Git repository.** They total
-> **~2.4 GB**, with several files above GitHub's 100 MB hard limit, so they are git-ignored
-> (see [`../../../../../.gitignore`](../../../../../.gitignore)). This `README.md` is the only
-> tracked file here. Distribute the CSVs via **Git LFS** or an **external archive
-> (e.g. Zenodo)** and record the link below.
+> **These CSVs are committed to this repository** (~1.1 GB, every file under GitHub's 100 MB
+> limit), so the paper pipeline's inputs are available directly. The only excluded item is
+> the superseded `OLD/` folder (older `*_train_test.csv` exports, not used by the current
+> pipeline, containing files above the 100 MB limit) — it is git-ignored
+> (see [`../../../../../.gitignore`](../../../../../.gitignore)).
 
 ## Contents (when populated)
 
@@ -31,7 +31,8 @@ ISAs: `Arm`, `Thumb`, `Atmega328p`, `Leon3`, `RiscV`, and the Artix-7 device
 
 ## How to obtain / regenerate
 
-- **Obtain the released archive:** `<add Zenodo/LFS link here>` and unpack into this folder.
+- **Already included:** the CSVs ship with this repository — a full clone provides them; no
+  separate download is needed.
 - **Regenerate from source:** run the SLIDE-x slow path (input generation + static analysis +
   profiling + ISS/HLS) — requires the external toolchains (GCC cross-compilers, SimulAVR,
   TSIM, thumbulator, armulator, Spike, PandA-Bambu HLS). See

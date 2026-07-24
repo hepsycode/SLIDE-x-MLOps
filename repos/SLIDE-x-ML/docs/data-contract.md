@@ -21,7 +21,7 @@ document explains them.
 For each ISA, SLIDE-x exports **four** raw CSVs — one per benchmark group `KERNEL`/`RECIPE`
 × `DECIMAL`/`INT` — named `<ISA>-<SUITE>-<TYPE>.csv` (e.g. `Arm-KERNEL-INT.csv`). They live in
 [`../SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/`](../SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/)
-(git-ignored due to size — see that folder's README).
+(committed to this repository — see that folder's README).
 
 ISAs (`DEVICE` values): `Arm`, `Thumb`, `Atmega328p`, `Leon3`, `RiscV`, and the Artix-7 device
 `xc7a100t-1csg324-Artix-7-200-MHz`. Each row is one **design instance**: one benchmark

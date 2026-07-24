@@ -78,9 +78,9 @@ CLAUDE.md
 # add them to this ignore list.
 
 # NOTE: the raw dataset and the exported reports ARE version-controlled in this
-# package. Files above GitHub's 100 MB per-file limit are handled with Git LFS
-# (see .gitattributes and the README "Data, models and experimental artifacts"
-# section). Only the transient run logs are ignored:
+# package (every committed file is under GitHub's 100 MB per-file limit). The only
+# excluded item is the superseded dataset/OLD/ exports (contain files >100 MB and
+# are not used by the current pipeline). The transient run logs are also ignored:
 repos/SLIDE-x-ML/reports/_chain_runner.log
-repos/SLIDE-x-ML/reports/_experiment_status.txt"repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/OLD/" 
-"repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/OLD/" 
+repos/SLIDE-x-ML/reports/_experiment_status.txt
+repos/SLIDE-x-ML/SLIDE-x-00-Ingestion/Collect_Raw_Data_AND_Clean/dataset/OLD/
